@@ -1,0 +1,19 @@
+{
+ "version": 1796126821,
+ "chars": {
+  "kid": {
+   "file": "kid.bin",
+   "height": 2.05,
+   "rotY": 0,
+   "anims": {
+    "idle": "kid-idle.bin#idle",
+    "walk": "kid-walk.bin#walk",
+    "run": "kid-run.bin#run",
+    "jump": "kid-jump.bin#jump",
+    "wave": "kid-wave.bin#wave",
+    "sit": "kid-sit.bin#sit"
+   },
+   "enc": true
+  }
+ }
+}
