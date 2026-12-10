@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#8fc8ff">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Tęczowe Miasteczko</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#cfe6ff}#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 64px system-ui}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@capacitor/core":"./lib/capacitor-core.js"}}</script>
+</head>
+<body>
+<div id="boot">💗</div>
+<script type="module">
+// Ładowarka: uruchamia pobraną aktualizację gry (jeśli jest nowsza od wbudowanej i wcześniej się nie wysypała),
+// w przeciwnym razie wersję wbudowaną w aplikację.
+const KEY = 'miasteczko-update';
+const cmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+let upd = null; try { upd = JSON.parse(get(KEY) || 'null'); } catch {}
+let bundled = '0.0.0'; try { bundled = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version; } catch {}
+let useUpd = !!(upd && upd.code && cmp(upd.version, bundled) > 0);
+if (useUpd && get('boot-try') === upd.version && get('boot-ok') !== upd.version) { useUpd = false; set(KEY, null); }
+try {
+  if (useUpd) { set('boot-try', upd.version); await import(URL.createObjectURL(new Blob([upd.code], { type: 'text/javascript' }))); }
+  else await import('./game.js');
+} catch (e) {
+  console.error(e);
+  if (useUpd) { set(KEY, null); location.reload(); }
+  else document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 64px system-ui;background:#cfe6ff">⚠️</div>');
+}
+</script>
+</body>
+</html>

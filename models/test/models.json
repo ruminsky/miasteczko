@@ -1,0 +1,25 @@
+{
+ "version": 1796113927,
+ "chars": {
+  "kid": {
+   "file": "doll.bin",
+   "height": 2.05,
+   "anims": {
+    "idle": "doll.bin#Idle",
+    "walk": "doll_anims.bin#Walking",
+    "wave": "doll_anims.bin#Wave"
+   },
+   "enc": true
+  },
+  "tata": {
+   "file": "doll.bin",
+   "height": 2.05,
+   "anims": {
+    "idle": "doll.bin#Idle",
+    "walk": "doll_anims.bin#Walking",
+    "wave": "doll_anims.bin#Wave"
+   },
+   "enc": true
+  }
+ }
+}
